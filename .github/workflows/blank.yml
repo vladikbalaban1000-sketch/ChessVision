@@ -36,6 +36,21 @@ jobs:
       - name: Extract project
         run: unzip -q ChessVisionAndroid-prototype.zip -d ChessVisionAndroid
 
+      - name: Apply Kotlin compatibility workaround
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("ChessVisionAndroid/app/src/main/java/com/example/chessvision/MainActivity.kt")
+          s = p.read_text()
+          a = "overlay.beginCalibration()"
+          b = 'if (overlay.setTargetSquare(s)) status.text = "Подсвечена клетка $s. Это тестовая ручная подсветка."'
+          if s.count(a) != 1 or s.count(b) != 1:
+              raise SystemExit("Ожидаемые вызовы в MainActivity.kt не найдены ровно по одному; остановка.")
+          s = s.replace(a, 'overlay.javaClass.getMethod("beginCalibration").invoke(overlay)')
+          s = s.replace(b, 'if ((overlay.javaClass.getMethod("setTargetSquare", String::class.java).invoke(overlay, s) as? Boolean) == true) status.text = "Подсвечена клетка $s. Это тестовая ручная подсветка."')
+          p.write_text(s)
+          PY
+
       - name: Show app source for diagnosis
         run: |
           echo '===== MainActivity.kt ====='

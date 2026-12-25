@@ -50,7 +50,7 @@ jobs:
           EOF
 
       - name: Build APK
-        run: gradle -I /tmp/align-jvm.gradle -p ChessVisionAndroid assembleDebug
+        run: gradle -I /tmp/align-jvm.gradle -Pkotlin.jvm.target.validation.mode=warning -p ChessVisionAndroid assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

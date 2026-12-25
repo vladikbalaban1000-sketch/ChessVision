@@ -36,6 +36,9 @@ jobs:
       - name: Extract project
         run: unzip -q ChessVisionAndroid-prototype.zip -d ChessVisionAndroid
 
+      - name: Show app source for diagnosis
+        run: sed -n '1,220p' ChessVisionAndroid/app/src/main/java/com/example/chessvision/MainActivity.kt
+
       - name: Align Java and Kotlin JVM targets
         run: |
           cat > /tmp/align-jvm.gradle <<'EOF'

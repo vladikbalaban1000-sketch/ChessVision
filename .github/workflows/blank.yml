@@ -37,7 +37,11 @@ jobs:
         run: unzip -q ChessVisionAndroid-prototype.zip -d ChessVisionAndroid
 
       - name: Show app source for diagnosis
-        run: sed -n '1,220p' ChessVisionAndroid/app/src/main/java/com/example/chessvision/MainActivity.kt
+        run: |
+          echo '===== MainActivity.kt ====='
+          sed -n '1,260p' ChessVisionAndroid/app/src/main/java/com/example/chessvision/MainActivity.kt
+          echo '===== BoardOverlay.kt ====='
+          sed -n '1,300p' ChessVisionAndroid/app/src/main/java/com/example/chessvision/BoardOverlay.kt
 
       - name: Align Java and Kotlin JVM targets
         run: |
